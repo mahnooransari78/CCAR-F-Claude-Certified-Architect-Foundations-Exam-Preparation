@@ -1,8 +1,8 @@
-### CCAR-F-Claude-Certified-Architect-Foundations-Exam-Preparation
+## CCAR-F-Claude-Certified-Architect-Foundations-Exam-Preparation
 
-# Section 6: Domain 1 – Task Statement 1.1: Design and Implement Agentic Loops
+### Section 6: Domain 1 – Task Statement 1.1: Design and Implement Agentic Loops
 
-## Simple Explanation
+**Simple Explanation**
 
 This is the heart of how an AI agent actually works behind the scenes. An "agentic loop" (a repeating cycle where the AI takes actions, checks results, and decides what to do next) is the engine that lets Claude do more than just answer a question — it lets Claude use tools, check the outcome, and keep going until the job is done.
 
@@ -11,12 +11,11 @@ Here's how the loop works: you send a request to Claude. Claude responds, and th
 An important concept here is that Claude — not your code — decides which tool to call and when, based on reasoning about the situation. This is different from a rigid **decision tree** (a fixed flowchart: "if X, always do Y") or a **pre-scripted sequence** of tool calls. The power of agentic loops is that Claude can adapt to unexpected situations, rather than blindly following a script.
 
 The guide also warns about common mistakes (**anti-patterns** — bad habits that seem reasonable but cause problems) when building this loop:
+- Don't try to guess when Claude is "done" by reading its natural language text (like looking for the words "I'm finished") — this is unreliable. Use `stop_reason` instead, since it's a structured, dependable signal.
+- Don't rely mainly on an arbitrary cap on the number of loop iterations (like "stop after 10 rounds no matter what") as your main way of ending the loop — that's a safety net, not the real stopping mechanism.
+- Don't check "does the assistant have text content in its response" as your signal for completion — Claude can produce text *and* still want to call a tool.
 
-* Don't try to guess when Claude is "done" by reading its natural language text (like looking for the words "I'm finished") — this is unreliable. Use `stop_reason` instead, since it's a structured, dependable signal.
-* Don't rely mainly on an arbitrary cap on the number of loop iterations (like "stop after 10 rounds no matter what") as your main way of ending the loop — that's a safety net, not the real stopping mechanism.
-* Don't check "does the assistant have text content in its response" as your signal for completion — Claude can produce text *and* still want to call a tool.
-
-## Important Points
+**Important Points**
 
 * `stop_reason: "tool_use"` → Claude wants to call a tool → your code runs it → add result to conversation → send again
 * `stop_reason: "end_turn"` → Claude is finished → loop stops
@@ -24,19 +23,19 @@ The guide also warns about common mistakes (**anti-patterns** — bad habits tha
 * Claude (not hardcoded logic) decides which tool to call next — this is "model-driven" decision-making
 * Anti-patterns to avoid: parsing text for "done" signals, relying on iteration caps as the primary stop mechanism, checking for text content as a completion signal
 
-## Difficult Words
+**Difficult Words**
 
 * stop_reason → a field in Claude's API response explaining why it stopped generating (e.g., wants a tool, or is finished)
 * Anti-pattern → a common approach that looks reasonable but tends to cause problems
 * Decision tree → a fixed, rule-based flowchart of "if this, then that" steps (as opposed to flexible AI reasoning)
 
-## Quick Revision
+**Quick Revision**
 
 The agentic loop is the core cycle: send request → Claude responds → check `stop_reason` → if `"tool_use"`, execute the tool and feed the result back in → repeat until `"end_turn"`. Claude itself decides what tool to use next based on context, not a hardcoded script. Avoid unreliable stopping signals like text-parsing or arbitrary iteration limits — always rely on `stop_reason`. This is a heavily tested exam topic (Question 1's answer type from the sample questions relates closely to this idea of reliable, structured control).
+
 ---
 
-### Section 6: Domain 1 – Task Statement 1.2: Orchestrate multi-agent systems with coordinator-subagent
-patterns
+### Section 6: Domain 1 – Task Statement 1.2: Orchestrate multi-agent systems with coordinator-subagent patterns
 
 **Simple Explanation**
 
