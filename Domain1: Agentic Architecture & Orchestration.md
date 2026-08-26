@@ -1,4 +1,4 @@
-## CCAR-F-Claude-Certified-Architect-Foundations-Exam-Preparation
+## Domain1: Agentic Architecture & Orchestration
 
 ### Section 6: Domain 1 – Task Statement 1.1: Design and Implement Agentic Loops
 
